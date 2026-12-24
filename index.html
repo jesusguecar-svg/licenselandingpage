@@ -13,8 +13,8 @@
   <!-- ============================ LIBRERÍAS (CDN) ============================ -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    /* Paleta oficial Alleanza Academy (manual de marca):
-       principal #7C46A6 · secundario #9959D8 · navy #061431 · claro #EAEDF3 · tipografía Inter */
+    /* Paleta corporativa unificada Alleanza (manual de marca):
+       navy #061431 · cyan #04C0FE · azul institucional #0284C7 · aqua #1DD4B7 · claro #EAEDF3 · tipografía Inter */
     tailwind.config = {
       theme: {
         extend: {
@@ -24,15 +24,15 @@
           },
           colors: {
             abyss:      '#061431',  // navy de marca — fondo principal
-            ink:        '#0a1a3d',  // paneles
-            strata:     '#0d2047',  // capas intermedias
-            viola:      '#9959d8',  // púrpura secundario — acento principal
-            violalight: '#bd9af0',  // púrpura claro — brillos
-            royal:      '#7c46a6',  // púrpura principal de marca
-            violasoft:  '#b394ea',  // púrpura suave (wordmark)
-            frost:      '#eaedf3',  // claro de marca — titulares
-            mist:       '#96a2be',  // texto secundario sobre navy
-            bone:       '#e2e7f1',  // texto principal
+            ink:        '#0b1d42',  // paneles corporativos
+            strata:     '#102652',  // capas intermedias
+            viola:      '#04c0fe',  // cyan Alleanza — acento principal
+            violalight: '#6ce0ff',  // cyan claro — brillos y hover
+            royal:      '#0284c7',  // azul corporativo — profundidad
+            violasoft:  '#1dd4b7',  // aqua Alleanza — acento Academy
+            frost:      '#ffffff',  // blanco — titulares
+            mist:       '#a3b3cc',  // texto secundario sobre navy
+            bone:       '#eaedf3',  // texto principal
           },
           letterSpacing: {
             widest2: '0.35em',
@@ -51,32 +51,32 @@
 
   <style>
     /* ============================ BASE ============================ */
-    ::selection { background: rgba(153, 89, 216, .4); color: #eaedf3; }
+    ::selection { background: rgba(4, 192, 254, .4); color: #eaedf3; }
     body { background: #061431; }
 
     /* Grano de película sutil sobre toda la página */
     .film-grain {
-      position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: .05;
+      position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: .02;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
     }
 
     /* Viñeta cinematográfica */
     .vignette {
       position: fixed; inset: 0; z-index: 55; pointer-events: none;
-      background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.5) 100%);
+      background: radial-gradient(ellipse at center, transparent 60%, rgba(4,12,28,.32) 100%);
     }
 
     /* Halos de luz púrpura */
-    .glow-viola  { background: radial-gradient(circle, rgba(153,89,216,.16) 0%, transparent 70%); }
-    .glow-royal  { background: radial-gradient(circle, rgba(124,70,166,.16) 0%, transparent 70%); }
+    .glow-viola  { background: radial-gradient(circle, rgba(4,192,254,.16) 0%, transparent 70%); }
+    .glow-royal  { background: radial-gradient(circle, rgba(2,132,199,.16) 0%, transparent 70%); }
 
     /* Línea púrpura fina */
-    .hairline { height: 1px; background: linear-gradient(90deg, transparent, rgba(153,89,216,.55), transparent); }
+    .hairline { height: 1px; background: linear-gradient(90deg, transparent, rgba(4,192,254,.55), transparent); }
 
     /* Etiquetas en versalitas */
     .kicker {
       font-size: 11px; letter-spacing: .38em; text-transform: uppercase;
-      color: #9959d8; font-weight: 600;
+      color: #04c0fe; font-weight: 600;
     }
 
     /* ============================ NAVEGACIÓN ============================ */
@@ -84,39 +84,39 @@
     #nav.scrolled {
       background: rgba(6, 20, 49, .85);
       backdrop-filter: blur(14px);
-      border-bottom-color: rgba(153,89,216,.18);
+      border-bottom-color: rgba(4,192,254,.18);
       box-shadow: 0 12px 40px -20px rgba(0,0,0,.8);
     }
 
     /* ============================ BOTONES ============================ */
     .btn-royal {
-      background: linear-gradient(135deg, #9959d8, #7c46a6);
-      color: #ffffff; font-weight: 700;
+      background: linear-gradient(135deg, #04c0fe, #00a8e8);
+      color: #061431; font-weight: 700;
       transition: transform .3s cubic-bezier(.22,1,.36,1), box-shadow .3s ease, filter .3s ease;
-      box-shadow: 0 10px 34px -12px rgba(153,89,216,.6);
+      box-shadow: 0 10px 30px -12px rgba(4,192,254,.45);
     }
-    .btn-royal:hover { transform: translateY(-2px); filter: brightness(1.1); box-shadow: 0 16px 44px -12px rgba(153,89,216,.75); }
+    .btn-royal:hover { transform: translateY(-2px); filter: brightness(1.06); box-shadow: 0 16px 40px -12px rgba(4,192,254,.6); }
     .btn-royal:active { transform: translateY(0); }
 
     .btn-ghost {
-      border: 1px solid rgba(153,89,216,.5); color: #bd9af0;
+      border: 1px solid rgba(4,192,254,.5); color: #6ce0ff;
       transition: border-color .3s ease, background-color .3s ease, transform .3s cubic-bezier(.22,1,.36,1);
     }
-    .btn-ghost:hover { border-color: rgba(153,89,216,.95); background: rgba(153,89,216,.1); transform: translateY(-2px); }
+    .btn-ghost:hover { border-color: rgba(4,192,254,.95); background: rgba(4,192,254,.1); transform: translateY(-2px); }
 
     /* ============================ ESTRATOS (capas interactivas) ============================ */
-    .stratum { border: 1px solid rgba(153,89,216,.16); transition: border-color .4s ease, background-color .4s ease; }
-    .stratum:hover { border-color: rgba(153,89,216,.4); }
-    .stratum[data-open="true"] { border-color: rgba(153,89,216,.6); background: rgba(153,89,216,.05); }
+    .stratum { border: 1px solid rgba(4,192,254,.16); transition: border-color .4s ease, background-color .4s ease; }
+    .stratum:hover { border-color: rgba(4,192,254,.4); }
+    .stratum[data-open="true"] { border-color: rgba(4,192,254,.6); background: rgba(4,192,254,.05); }
     .stratum-panel { max-height: 0; overflow: hidden; opacity: 0; transition: max-height .6s cubic-bezier(.22,1,.36,1), opacity .45s ease; }
     .stratum[data-open="true"] .stratum-panel { opacity: 1; }
     .stratum-sigil { transition: transform .5s cubic-bezier(.22,1,.36,1), color .4s ease; }
-    .stratum[data-open="true"] .stratum-sigil { transform: rotate(45deg); color: #bd9af0; }
+    .stratum[data-open="true"] .stratum-sigil { transform: rotate(45deg); color: #6ce0ff; }
     .stratum-depth { transition: width .8s cubic-bezier(.22,1,.36,1); }
     .stratum[data-open="true"] .stratum-depth { width: 100%; }
 
     /* ============================ FAQ ============================ */
-    .faq-item { border-bottom: 1px solid rgba(153,89,216,.15); }
+    .faq-item { border-bottom: 1px solid rgba(4,192,254,.15); }
     .faq-panel { max-height: 0; overflow: hidden; opacity: 0; transition: max-height .5s cubic-bezier(.22,1,.36,1), opacity .4s ease; }
     .faq-item[data-open="true"] .faq-panel { opacity: 1; }
     .faq-cross { transition: transform .4s cubic-bezier(.22,1,.36,1); }
@@ -126,8 +126,8 @@
     .map-node { transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
     .map-node .node-seal { transition: box-shadow .6s ease, border-color .6s ease, color .6s ease; }
     .map-node.lit .node-seal {
-      border-color: rgba(153,89,216,.95); color: #bd9af0;
-      box-shadow: 0 0 34px -4px rgba(153,89,216,.6), inset 0 0 14px rgba(153,89,216,.22);
+      border-color: rgba(4,192,254,.95); color: #6ce0ff;
+      box-shadow: 0 0 34px -4px rgba(4,192,254,.6), inset 0 0 14px rgba(4,192,254,.22);
     }
 
     /* ============================ CITAS DEL FOOTER ============================ */
@@ -137,8 +137,8 @@
     /* ============================ BARRA DE PROGRESO DE LECTURA ============================ */
     #progress {
       position: fixed; top: 0; left: 0; height: 2px; z-index: 60; width: 0%;
-      background: linear-gradient(90deg, #7c46a6, #9959d8, #bd9af0);
-      box-shadow: 0 0 12px rgba(153,89,216,.8);
+      background: linear-gradient(90deg, #0284c7, #04c0fe, #6ce0ff);
+      box-shadow: 0 0 12px rgba(4,192,254,.8);
     }
 
     /* ============================ MENÚ MÓVIL ============================ */
@@ -164,17 +164,17 @@
     #wa-float {
       transition: transform .4s cubic-bezier(.22,1,.36,1), opacity .4s ease, box-shadow .3s ease;
       opacity: 0; transform: scale(.6) translateY(10px); pointer-events: none;
-      box-shadow: 0 12px 34px -10px rgba(37,211,102,.55);
+      box-shadow: 0 12px 34px -10px rgba(21,128,61,.45);
     }
     #wa-float.show { opacity: 1; transform: none; pointer-events: auto; }
-    #wa-float:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 18px 44px -10px rgba(37,211,102,.75); }
+    #wa-float:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 18px 44px -10px rgba(21,128,61,.65); }
 
     /* ============================ SIMULADOR INTERACTIVO ============================ */
     .quiz-opt {
-      border: 1px solid rgba(153,89,216,.2);
+      border: 1px solid rgba(4,192,254,.2);
       transition: border-color .3s ease, background-color .3s ease, transform .25s cubic-bezier(.22,1,.36,1);
     }
-    .quiz-opt:not([disabled]):hover { border-color: rgba(153,89,216,.65); background: rgba(153,89,216,.07); transform: translateX(4px); }
+    .quiz-opt:not([disabled]):hover { border-color: rgba(4,192,254,.65); background: rgba(4,192,254,.07); transform: translateX(4px); }
     .quiz-opt[data-state="correct"] { border-color: rgba(29,212,183,.85); background: rgba(29,212,183,.1); }
     .quiz-opt[data-state="wrong"]   { border-color: rgba(240,90,110,.75); background: rgba(240,90,110,.09); }
     .quiz-opt[data-state="reveal"]  { border-color: rgba(29,212,183,.5); }
@@ -186,7 +186,7 @@
 
     /* ============================ TABLA COMPARATIVA ============================ */
     .cmp-col { transition: background-color .4s ease, border-color .4s ease, transform .4s cubic-bezier(.22,1,.36,1); }
-    .cmp-col.featured { background: rgba(153,89,216,.06); border-color: rgba(153,89,216,.5); }
+    .cmp-col.featured { background: rgba(4,192,254,.06); border-color: rgba(4,192,254,.5); }
     .cmp-col.featured:hover { transform: translateY(-4px); }
 
     /* ============================ TARJETAS DE PRECIO (efecto "desenterrar") ============================ */
@@ -195,20 +195,20 @@
 
     /* ============================ SHOWCASE DE PLATAFORMA ============================ */
     .shot-frame {
-      border: 1px solid rgba(153,89,216,.35);
+      border: 1px solid rgba(4,192,254,.35);
       background: #050d1f;
-      box-shadow: 0 50px 120px -45px rgba(0,0,0,.95), 0 0 0 1px rgba(153,89,216,.08) inset;
+      box-shadow: 0 50px 120px -45px rgba(0,0,0,.95), 0 0 0 1px rgba(4,192,254,.08) inset;
     }
     .shot-media { opacity: 0; transition: opacity .5s ease; }
     .shot-media.ready { opacity: 1; }
     .shot-tab {
-      border: 1px solid rgba(153,89,216,.18);
+      border: 1px solid rgba(4,192,254,.18);
       transition: border-color .35s ease, background-color .35s ease, color .35s ease, transform .3s cubic-bezier(.22,1,.36,1);
     }
-    .shot-tab:hover { border-color: rgba(153,89,216,.5); color: #e2e7f1; }
+    .shot-tab:hover { border-color: rgba(4,192,254,.5); color: #e2e7f1; }
     .shot-tab[aria-selected="true"] {
-      border-color: rgba(153,89,216,.85);
-      background: rgba(153,89,216,.12);
+      border-color: rgba(4,192,254,.85);
+      background: rgba(4,192,254,.12);
       color: #eaedf3;
     }
     .shot-panel { display: none; }
@@ -220,13 +220,13 @@
     .tl-stop.lit { opacity: 1; transform: none; }
     .tl-dot { transition: box-shadow .6s ease, border-color .6s ease, background-color .6s ease; }
     .tl-stop.lit .tl-dot {
-      border-color: rgba(153,89,216,.95);
-      box-shadow: 0 0 26px -2px rgba(153,89,216,.7);
+      border-color: rgba(4,192,254,.95);
+      box-shadow: 0 0 26px -2px rgba(4,192,254,.7);
     }
-    .tl-stop.lit .tl-dot.final { background: #9959d8; }
+    .tl-stop.lit .tl-dot.final { background: #04c0fe; }
 
     /* ============================ ACCESIBILIDAD & MOVIMIENTO ============================ */
-    a:focus-visible, button:focus-visible { outline: 2px solid #9959d8; outline-offset: 4px; border-radius: 2px; }
+    a:focus-visible, button:focus-visible { outline: 2px solid #04c0fe; outline-offset: 4px; border-radius: 2px; }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -238,7 +238,7 @@
     /* Números-marca de agua de cada capa */
     .watermark {
       font-family: "Inter", sans-serif; font-weight: 200; line-height: 1;
-      color: transparent; -webkit-text-stroke: 1px rgba(153,89,216,.18);
+      color: transparent; -webkit-text-stroke: 1px rgba(4,192,254,.18);
       user-select: none; pointer-events: none;
     }
 
@@ -274,13 +274,13 @@
       <a href="#" class="flex items-center gap-3" aria-label="Alleanza Academy — inicio">
         <!-- Emblema del escudo (recreación vectorial del logo oficial) -->
         <svg viewBox="0 0 120 150" class="w-9 h-11" aria-hidden="true">
-          <g fill="#9959d8">
+          <g fill="#04c0fe">
             <path d="M60 0 l4.7 9.5 10.5 1.5 -7.6 7.4 1.8 10.4 -9.4 -4.9 -9.4 4.9 1.8 -10.4 -7.6 -7.4 10.5 -1.5 Z"/>
             <path d="M22 16 l3.2 6.4 7 1 -5 5 1.2 7 -6.4 -3.3 -6.3 3.3 1.2 -7 -5.1 -5 7 -1 Z"/>
             <path d="M98 16 l3.2 6.4 7 1 -5 5 1.2 7 -6.4 -3.3 -6.3 3.3 1.2 -7 -5.1 -5 7 -1 Z"/>
           </g>
           <path d="M60 26 C53 36 38 42 20 44 L20 84 C20 110 38 130 60 142 C82 130 100 110 100 84 L100 44 C82 42 67 36 60 26 Z"
-                fill="#0a1a3d" stroke="#9959d8" stroke-width="6" stroke-linejoin="round"/>
+                fill="#0a1a3d" stroke="#04c0fe" stroke-width="6" stroke-linejoin="round"/>
           <g fill="#ffffff">
             <path d="M60 58 L74 100 Q60 92 46 100 Z"/>
             <path d="M60 84 L66 100 L54 100 Z" fill="#0a1a3d"/>
@@ -420,8 +420,8 @@
                       aria-label="Reproducir el demo del programa">
                 <span class="absolute inset-0 hero-pattern opacity-60" aria-hidden="true"></span>
                 <span class="absolute inset-0 bg-gradient-to-br from-royal/25 via-transparent to-viola/15" aria-hidden="true"></span>
-                <span class="relative inline-flex items-center justify-center w-20 h-20 md:w-24 md:h-24 rounded-full bg-gradient-to-br from-[#9959d8] to-[#7c46a6] shadow-[0_20px_50px_-12px_rgba(153,89,216,.75)] transition-transform duration-300 group-hover:scale-110" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="currentColor" class="w-9 h-9 md:w-10 md:h-10 text-white translate-x-0.5"><path d="M8 5v14l11-7z"/></svg>
+                <span class="relative inline-flex items-center justify-center w-20 h-20 md:w-24 md:h-24 rounded-full bg-gradient-to-br from-[#04c0fe] to-[#1dd4b7] shadow-[0_20px_50px_-12px_rgba(4,192,254,.5)] transition-transform duration-300 group-hover:scale-110" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor" class="w-9 h-9 md:w-10 md:h-10 text-[#061431] translate-x-0.5"><path d="M8 5v14l11-7z"/></svg>
                 </span>
                 <span class="relative text-[11px] tracking-[0.3em] uppercase text-mist">Reproducir el demo</span>
               </button>
@@ -642,8 +642,8 @@
           <figure id="timeline" class="relative pl-12 md:pl-14" data-reveal data-reveal-delay="0.15">
             <!-- Riel vertical que se dibuja al hacer scroll -->
             <svg class="absolute left-[13px] md:left-[15px] top-2 h-[calc(100%-1rem)] w-[2px]" preserveAspectRatio="none" viewBox="0 0 2 100" aria-hidden="true">
-              <line x1="1" y1="0" x2="1" y2="100" stroke="rgba(153,89,216,.15)" stroke-width="2" />
-              <line id="tl-line" class="tl-track" x1="1" y1="0" x2="1" y2="100" stroke="rgba(153,89,216,.9)" stroke-width="2" pathLength="100" />
+              <line x1="1" y1="0" x2="1" y2="100" stroke="rgba(4,192,254,.15)" stroke-width="2" />
+              <line id="tl-line" class="tl-track" x1="1" y1="0" x2="1" y2="100" stroke="rgba(4,192,254,.9)" stroke-width="2" pathLength="100" />
             </svg>
 
             <figcaption class="text-[10px] tracking-[0.3em] uppercase text-viola mb-8">Cronología real</figcaption>
@@ -691,7 +691,7 @@
         <!-- El instructor -->
         <div class="relative mt-16 border border-viola/25 bg-ink/60 p-8 md:p-10 grid md:grid-cols-[auto_1fr] gap-8 md:gap-10 items-center" data-reveal>
           <img src="assets/jesus.jpg" alt="Jesús Esteban Guerra — Licensed Health &amp; Life Insurance Agent"
-               class="w-48 md:w-52 rounded-2xl border border-viola/30 shadow-[0_20px_50px_-20px_rgba(153,89,216,.5)] mx-auto md:mx-0" />
+               class="w-48 md:w-52 rounded-2xl border border-viola/30 shadow-[0_20px_50px_-20px_rgba(4,192,254,.5)] mx-auto md:mx-0" />
           <div class="text-center md:text-left">
             <p class="kicker mb-3">Tu instructor</p>
             <p class="mt-1 text-mist font-light leading-relaxed max-w-2xl">
@@ -1011,8 +1011,8 @@
           </div>
 
           <!-- Alleanza -->
-          <div class="cmp-col featured relative border p-7 md:p-8 shadow-[0_30px_80px_-30px_rgba(153,89,216,.4)]">
-            <span class="absolute -top-[11px] left-7 bg-gradient-to-r from-[#9959d8] to-[#7c46a6] text-white text-[9px] tracking-[0.25em] uppercase font-bold px-3 py-1">
+          <div class="cmp-col featured relative border p-7 md:p-8 shadow-[0_30px_80px_-30px_rgba(4,192,254,.4)]">
+            <span class="absolute -top-[11px] left-7 bg-gradient-to-r from-[#04c0fe] to-[#1dd4b7] text-[#061431] text-[9px] tracking-[0.25em] uppercase font-bold px-3 py-1">
               Recomendado
             </span>
             <p class="text-[10px] tracking-[0.28em] uppercase text-violalight">Camino 3</p>
@@ -1058,8 +1058,8 @@
         <div class="relative mt-20 pl-10 md:pl-0">
           <!-- Línea del sendero -->
           <svg class="absolute left-[13px] md:left-1/2 md:-translate-x-1/2 top-0 h-full w-[2px]" preserveAspectRatio="none" viewBox="0 0 2 100" aria-hidden="true">
-            <line x1="1" y1="0" x2="1" y2="100" stroke="rgba(153,89,216,.18)" stroke-width="2" />
-            <line id="map-path" x1="1" y1="0" x2="1" y2="100" stroke="rgba(153,89,216,.9)" stroke-width="2"
+            <line x1="1" y1="0" x2="1" y2="100" stroke="rgba(4,192,254,.18)" stroke-width="2" />
+            <line id="map-path" x1="1" y1="0" x2="1" y2="100" stroke="rgba(4,192,254,.9)" stroke-width="2"
                   pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" />
           </svg>
 
@@ -1429,8 +1429,8 @@
           </article>
 
           <!-- Agentes invitados -->
-          <article class="price-card relative border border-viola/60 bg-abyss p-10 md:p-12 flex flex-col shadow-[0_30px_80px_-30px_rgba(153,89,216,.45)]" data-reveal data-reveal-delay="0.12">
-            <span class="absolute -top-[13px] left-10 bg-gradient-to-r from-[#9959d8] to-[#7c46a6] text-white text-[10px] tracking-[0.25em] uppercase font-bold px-4 py-1.5">
+          <article class="price-card relative border border-viola/60 bg-abyss p-10 md:p-12 flex flex-col shadow-[0_30px_80px_-30px_rgba(4,192,254,.45)]" data-reveal data-reveal-delay="0.12">
+            <span class="absolute -top-[13px] left-10 bg-gradient-to-r from-[#04c0fe] to-[#1dd4b7] text-[#061431] text-[10px] tracking-[0.25em] uppercase font-bold px-4 py-1.5">
               Con cupón de invitación
             </span>
             <p class="text-[11px] tracking-[0.3em] uppercase text-violalight">Agentes invitados por Alleanza Insurance</p>
@@ -1614,7 +1614,7 @@
               La licencia sigue siendo un “algún día” — y tu carrera en seguros sigue en pausa.
             </p>
           </div>
-          <div class="border border-viola/45 bg-ink/60 p-7 shadow-[0_25px_60px_-25px_rgba(153,89,216,.4)]">
+          <div class="border border-viola/45 bg-ink/60 p-7 shadow-[0_25px_60px_-25px_rgba(4,192,254,.4)]">
             <p class="text-[10px] tracking-[0.28em] uppercase text-violalight mb-4">Si empiezas hoy</p>
             <p class="text-bone font-light leading-relaxed">
               Terminaste el programa, sabes exactamente qué se examina, practicaste en condiciones reales
@@ -1667,13 +1667,13 @@
       <div>
         <div class="flex items-center gap-4 mb-6">
           <svg viewBox="0 0 120 150" class="w-11 h-14" aria-hidden="true">
-            <g fill="#9959d8">
+            <g fill="#04c0fe">
               <path d="M60 0 l4.7 9.5 10.5 1.5 -7.6 7.4 1.8 10.4 -9.4 -4.9 -9.4 4.9 1.8 -10.4 -7.6 -7.4 10.5 -1.5 Z"/>
               <path d="M22 16 l3.2 6.4 7 1 -5 5 1.2 7 -6.4 -3.3 -6.3 3.3 1.2 -7 -5.1 -5 7 -1 Z"/>
               <path d="M98 16 l3.2 6.4 7 1 -5 5 1.2 7 -6.4 -3.3 -6.3 3.3 1.2 -7 -5.1 -5 7 -1 Z"/>
             </g>
             <path d="M60 26 C53 36 38 42 20 44 L20 84 C20 110 38 130 60 142 C82 130 100 110 100 84 L100 44 C82 42 67 36 60 26 Z"
-                  fill="#0a1a3d" stroke="#9959d8" stroke-width="6" stroke-linejoin="round"/>
+                  fill="#0a1a3d" stroke="#04c0fe" stroke-width="6" stroke-linejoin="round"/>
             <g fill="#ffffff">
               <path d="M60 58 L74 100 Q60 92 46 100 Z"/>
               <path d="M60 84 L66 100 L54 100 Z" fill="#0a1a3d"/>
@@ -1751,7 +1751,7 @@
   ============================================================ -->
   <a id="wa-float"
      href="https://wa.me/12149974650?text=Hola%20Jesus%2C%20vi%20la%20p%C3%A1gina%20de%20Alleanza%20Academy%20y%20tengo%20una%20pregunta%20sobre%20el%20curso"
-     class="fixed z-50 right-5 bottom-24 lg:bottom-8 w-14 h-14 rounded-full bg-[#25d366] flex items-center justify-center"
+     class="fixed z-50 right-5 bottom-24 lg:bottom-8 w-14 h-14 rounded-full bg-[#15803d] flex items-center justify-center"
      aria-label="Escribir a Jesus por WhatsApp">
     <svg viewBox="0 0 24 24" class="w-7 h-7 fill-white" aria-hidden="true">
       <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.347-.348.52-.522.174-.174.232-.298.347-.497.116-.198.058-.372-.014-.521-.072-.15-.643-1.549-.879-2.121-.236-.572-.478-.494-.658-.503-.171-.008-.367-.01-.563-.01-.196 0-.514.074-.783.372-.269.297-1.024 1.002-1.024 2.444s1.05 2.835 1.196 3.031c.146.198 2.064 3.15 5.003 4.418.7.302 1.246.483 1.672.618.864.274 1.65.235 2.271.143.694-.104 2.14-.875 2.44-1.72.302-.845.302-1.57.212-1.72-.09-.148-.33-.24-.626-.388zM12.05 21.785h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.999-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.889-9.884a9.82 9.82 0 016.99 2.898 9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.888 9.884zM20.52 3.449C18.24 1.245 15.24 0 12.045 0 5.463 0 .104 5.359.101 11.945c0 2.096.549 4.14 1.595 5.945L0 24l6.335-1.652a11.882 11.882 0 005.71 1.447h.006c6.585 0 11.946-5.359 11.949-11.945a11.87 11.87 0 00-3.48-8.401z"/>
@@ -2232,7 +2232,7 @@
             ctx.beginPath();
             ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
             ctx.fillStyle = p.warm
-              ? 'rgba(189,154,240,' + alpha.toFixed(3) + ')'
+              ? 'rgba(108,224,255,' + alpha.toFixed(3) + ')'
               : 'rgba(234,237,243,' + (alpha * 0.7).toFixed(3) + ')';
             ctx.fill();
           }
@@ -2291,8 +2291,8 @@
 
           // Resplandor central
           var g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 1.15);
-          g.addColorStop(0, 'rgba(153,89,216,.12)');
-          g.addColorStop(0.55, 'rgba(124,70,166,.06)');
+          g.addColorStop(0, 'rgba(4,192,254,.12)');
+          g.addColorStop(0.55, 'rgba(2,132,199,.06)');
           g.addColorStop(1, 'rgba(0,0,0,0)');
           ctx.fillStyle = g;
           ctx.fillRect(cx - R * 1.3, cy - R * 1.3, R * 2.6, R * 2.6);
@@ -2310,7 +2310,7 @@
             ctx.beginPath();
             ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
             ctx.strokeStyle = ring.warm
-              ? 'rgba(153,89,216,' + (0.12 + 0.12 * (1 - ring.r)).toFixed(3) + ')'
+              ? 'rgba(4,192,254,' + (0.12 + 0.12 * (1 - ring.r)).toFixed(3) + ')'
               : 'rgba(234,237,243,' + (0.07 + 0.06 * (1 - ring.r)).toFixed(3) + ')';
             ctx.lineWidth = ring.w;
             ctx.stroke();
@@ -2330,15 +2330,15 @@
             var y = cy + pointerY * 10 * (1 - ringM.r) + ex * Math.sin(baseRot) + ey * Math.cos(baseRot);
             ctx.beginPath();
             ctx.arc(x, y, mote.size, 0, Math.PI * 2);
-            ctx.fillStyle = ringM.warm ? 'rgba(189,154,240,.8)' : 'rgba(234,237,243,.6)';
+            ctx.fillStyle = ringM.warm ? 'rgba(108,224,255,.8)' : 'rgba(234,237,243,.6)';
             ctx.fill();
           }
 
           // Núcleo
           ctx.beginPath();
           ctx.arc(cx + pointerX * 16, cy + pointerY * 12, 3.4, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(226,214,255,.95)';
-          ctx.shadowColor = 'rgba(153,89,216,.85)';
+          ctx.fillStyle = 'rgba(214,246,255,.95)';
+          ctx.shadowColor = 'rgba(4,192,254,.85)';
           ctx.shadowBlur = 18;
           ctx.fill();
           ctx.shadowBlur = 0;
